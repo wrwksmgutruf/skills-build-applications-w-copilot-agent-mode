@@ -1,27 +1,11 @@
-import { randomUUID } from 'crypto';
 import { Router } from 'express';
+import { User } from '../models/User';
+import { Team } from '../models/Team';
+import { Activity } from '../models/Activity';
+import { Leaderboard } from '../models/Leaderboard';
+import { Workout } from '../models/Workout';
 
 const router = Router();
-
-const users = [
-  { id: 'user-1', name: 'Avery', email: 'avery@octofit.dev', role: 'member' },
-];
-
-const teams = [
-  { id: 'team-1', name: 'Morning Movers', members: 4, focus: 'Endurance' },
-];
-
-const activities = [
-  { id: 'activity-1', type: 'Run', duration: 30, calories: 320 },
-];
-
-const leaderboard = [
-  { id: 'leader-1', name: 'Avery', points: 1240 },
-];
-
-const workouts = [
-  { id: 'workout-1', title: 'HIIT Circuit', duration: 25, difficulty: 'Intermediate' },
-];
 
 const buildBaseUrl = () => {
   const codespaceName = process.env.CODESPACE_NAME;
@@ -30,26 +14,24 @@ const buildBaseUrl = () => {
     : 'http://localhost:8000';
 };
 
-const createResourceRoute = (paths: string[], resource: Array<Record<string, unknown>>) => {
+const createReadRoute = (paths: string[], model: any) => {
   for (const path of paths) {
-    router.get(path, (_req, res) => {
-      res.json(resource);
-    });
-
-    router.post(path, (req, res) => {
-      const payload = req.body as Record<string, unknown>;
-      const item = { id: randomUUID(), ...payload };
-      resource.push(item);
-      res.status(201).json(item);
+    router.get(path, async (_req, res) => {
+      try {
+        const items = await model.find({});
+        res.json(items);
+      } catch (error) {
+        res.status(500).json({ error: 'Failed to load data' });
+      }
     });
   }
 };
 
-createResourceRoute(['/users', '/users/'], users as Array<Record<string, unknown>>);
-createResourceRoute(['/teams', '/teams/'], teams as Array<Record<string, unknown>>);
-createResourceRoute(['/activities', '/activities/'], activities as Array<Record<string, unknown>>);
-createResourceRoute(['/leaderboard', '/leaderboard/'], leaderboard as Array<Record<string, unknown>>);
-createResourceRoute(['/workouts', '/workouts/'], workouts as Array<Record<string, unknown>>);
+createReadRoute(['/users', '/users/'], User);
+createReadRoute(['/teams', '/teams/'], Team);
+createReadRoute(['/activities', '/activities/'], Activity);
+createReadRoute(['/leaderboard', '/leaderboard/'], Leaderboard);
+createReadRoute(['/workouts', '/workouts/'], Workout);
 
 router.get('/config', (_req, res) => {
   res.json({
