@@ -1,0 +1,28 @@
+.app-shell {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8fbff 0%, #eef5ff 100%);
+}
+
+.hero-banner {
+  background: linear-gradient(120deg, #0f172a 0%, #1d4ed8 100%);
+  color: #fff;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #bfdbfe;
+}
+
+.hero-logo {
+  width: min(280px, 100%);
+  border-radius: 1.25rem;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.25);
+}
+
+.card {
+  border: 0;
+  border-radius: 1rem;
+}
