@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import mongoose from 'mongoose';
+import apiRoutes from './routes/api';
 
 dotenv.config();
 
@@ -16,11 +17,13 @@ app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', service: 'octofit-backend' });
 });
 
+app.use('/api', apiRoutes);
+
 mongoose
   .connect(mongoUri)
   .then(() => {
     console.log('Connected to MongoDB');
-    app.listen(port, () => {
+    app.listen(port, '0.0.0.0', () => {
       console.log(`Backend listening on port ${port}`);
     });
   })
