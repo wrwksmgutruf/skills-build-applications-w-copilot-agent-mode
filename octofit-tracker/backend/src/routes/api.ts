@@ -9,9 +9,10 @@ const router = Router();
 
 const buildBaseUrl = () => {
   const codespaceName = process.env.CODESPACE_NAME;
+  const port = Number(process.env.PORT || 8000);
   return codespaceName
-    ? `https://${codespaceName}-8000.app.github.dev`
-    : 'http://localhost:8000';
+    ? `https://${codespaceName}-${port}.app.github.dev`
+    : `http://localhost:${port}`;
 };
 
 const createReadRoute = (paths: string[], model: any) => {
